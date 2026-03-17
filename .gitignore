@@ -8,7 +8,6 @@ pytorchexample/
 
 # Documentos
 *.pdf
-# O específicamente: FL_Project_Report_Santiago_López.pdf
 
 # Modelos
 *.pt
