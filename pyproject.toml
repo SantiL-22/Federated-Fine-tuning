@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "medmnist-federated"
+version = "1.0.0"
+description = "Federated Fine-tuning of ResNet-18 on OrganAMNIST (MedMNIST)"
+license = "Apache-2.0"
+dependencies = [
+    "flwr[simulation]>=1.26.0",
+    "flwr-datasets[vision]>=0.5.0",
+    "torch>=2.0.0",
+    "torchvision>=0.15.0",
+    "medmnist>=3.0.0",
+    "numpy>=1.24.0",
+    "Pillow>=9.0.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["medmnist_federated"]
+
+[tool.flwr.app]
+publisher = "medmnist-federated"
+
+[tool.flwr.app.components]
+serverapp = "medmnist_federated.server_app:app"
+clientapp = "medmnist_federated.client_app:app"
+
+[tool.flwr.app.config]
+num-server-rounds          = 10
+fraction-train             = 1.0
+fraction-evaluate          = 0.5
+local-epochs               = 3
+learning-rate              = 0.0003
+batch-size                 = 32
+finetune-mode              = "full"
+partitioner                = "iid"
+alpha                      = 0.5
+num-classes-per-partition  = 3

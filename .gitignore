@@ -1,0 +1,56 @@
+# Datos
+data/
+datasets/
+*.npz
+
+# Pytorch Example
+pytorchexample/
+
+# Documentos
+*.pdf
+# O específicamente: FL_Project_Report_Santiago_López.pdf
+
+# Modelos
+*.pt
+*.pth
+
+# Archivos comprimidos
+*.zip
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Entornos Virtuales
+venv/
+env/
+.env
+.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# OS generados
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDEs y Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs y bases de datos locales
+*.log
+*.sqlite3
+
+# Herramientas de Machine Learning (Opcional, según uso)
+wandb/
+runs/
+lightning_logs/
